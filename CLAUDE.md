@@ -27,7 +27,7 @@ Each file returns a lazy.nvim spec. Notable:
 - `treesitter.lua` — nvim-treesitter `main`; async `install()` + `vim.treesitter.start`
 - `conform.lua` — manual format via `<leader>gf`
 - `lualine.lua` — custom theme from terminal ANSI slots; mode/location pills colored per mode
-- `which-key.lua` — descriptions in `opts.spec`
+- `which-key.lua` — descriptions come from each keymap's `desc`
 
 ## Keybindings
 

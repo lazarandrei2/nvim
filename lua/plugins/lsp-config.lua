@@ -10,20 +10,13 @@ local servers = {
 	"ts_ls",
 }
 
--- Root of the nearest Node package (e.g. homely/apps/web when cwd is homely/).
--- ts_ls anchors here so tsserver resolves the package's own node_modules and
--- path aliases instead of the monorepo root.
-local function node_root(bufnr, on_dir)
-	local root = vim.fs.root(bufnr, { "package.json" })
-	if root then
-		on_dir(root)
-	end
-end
-
-local function angular_root(bufnr, on_dir)
-	local root = vim.fs.root(bufnr, { "angular.json", "nx.json" })
-	if root then
-		on_dir(root)
+-- root_dir that attaches only when one of the markers is found.
+local function root_at(markers)
+	return function(bufnr, on_dir)
+		local root = vim.fs.root(bufnr, markers)
+		if root then
+			on_dir(root)
+		end
 	end
 end
 
@@ -32,9 +25,7 @@ return {
 		"williamboman/mason.nvim",
 		version = "^2.0.0",
 		lazy = false,
-		config = function()
-			require("mason").setup()
-		end,
+		opts = {},
 	},
 	{
 		"williamboman/mason-lspconfig.nvim",
@@ -55,12 +46,15 @@ return {
 				capabilities = require("cmp_nvim_lsp").default_capabilities(),
 			})
 
+			-- Root of the nearest Node package (e.g. homely/apps/web when cwd is homely/),
+			-- so tsserver resolves the package's own node_modules and path aliases
+			-- instead of the monorepo root.
 			vim.lsp.config("ts_ls", {
-				root_dir = node_root,
+				root_dir = root_at({ "package.json" }),
 			})
 
 			vim.lsp.config("angularls", {
-				root_dir = angular_root,
+				root_dir = root_at({ "angular.json", "nx.json" }),
 			})
 
 			-- Apple toolchain SourceKit (not Mason). Limit to Swift so it

@@ -51,52 +51,39 @@ local theme = {
 return {
 	"nvim-lualine/lualine.nvim",
 	dependencies = { "nvim-tree/nvim-web-devicons" },
-	config = function()
-		require("lualine").setup({
-			options = {
-				theme = theme,
-				component_separators = { left = "", right = "" },
-				section_separators = { left = "", right = "" },
-				disabled_filetypes = {},
-			},
-			sections = {
-				lualine_a = { pill_cap("\u{e0b6}"), pill("mode"), pill_cap("\u{e0b4}") },
-				lualine_b = {
-					"branch",
-					{
-						"diff",
-						diff_color = {
-							added = { fg = 2 },
-							modified = { fg = 3 },
-							removed = { fg = 1 },
-						},
-					},
-					{
-						"diagnostics",
-						diagnostics_color = {
-							error = { fg = 1 },
-							warn = { fg = 3 },
-							info = { fg = 4 },
-							hint = { fg = 6 },
-						},
+	opts = {
+		options = {
+			theme = theme,
+			component_separators = { left = "", right = "" },
+			section_separators = { left = "", right = "" },
+		},
+		sections = {
+			lualine_a = { pill_cap("\u{e0b6}"), pill("mode"), pill_cap("\u{e0b4}") },
+			lualine_b = {
+				"branch",
+				{
+					"diff",
+					diff_color = {
+						added = { fg = 2 },
+						modified = { fg = 3 },
+						removed = { fg = 1 },
 					},
 				},
-				lualine_c = { "filename" },
-				-- devicons use fixed 256-color codes, so draw the icon in the section color
-				lualine_x = { "encoding", "fileformat", { "filetype", colored = false } },
-				lualine_y = { { "progress", color = dimmed } },
-				lualine_z = { pill_cap("\u{e0b6}"), pill("location"), pill_cap("\u{e0b4}") },
+				{
+					"diagnostics",
+					diagnostics_color = {
+						error = { fg = 1 },
+						warn = { fg = 3 },
+						info = { fg = 4 },
+						hint = { fg = 6 },
+					},
+				},
 			},
-			inactive_sections = {
-				lualine_a = {},
-				lualine_b = {},
-				lualine_c = { "filename" },
-				lualine_x = { "location" },
-				lualine_y = {},
-				lualine_z = {},
-			},
-			tabline = {},
-			extensions = {},
-		})
-	end,
+			lualine_c = { "filename" },
+			-- devicons use fixed 256-color codes, so draw the icon in the section color
+			lualine_x = { "encoding", "fileformat", { "filetype", colored = false } },
+			lualine_y = { { "progress", color = dimmed } },
+			lualine_z = { pill_cap("\u{e0b6}"), pill("location"), pill_cap("\u{e0b4}") },
+		},
+	},
 }
